@@ -189,28 +189,6 @@ export const Header = memo(function Header() {
           </Button>
         </div>
       </div>
-
-      {/* Mobile Navigation */}
-      {isMobileMenuOpen && (
-        <nav className="lg:hidden border-t border-border p-4 bg-background animate-fade-in">
-          <div className="grid grid-cols-2 gap-2">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className={cn(
-                  "px-3 py-2 text-sm font-medium rounded-md transition-colors text-center",
-                  item.active
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
-                )}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-      )}
     </header>
   );
 });

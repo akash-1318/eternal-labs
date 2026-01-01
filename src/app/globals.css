@@ -47,76 +47,93 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  /* Black / dark theme base colors (app-wide) */
   --background: #000000;
-  --foreground: #e6e6e6; /* near-white text */
-  --card: #0b0b0b;
-  --card-foreground: #e6e6e6;
-  --popover: #0b0b0b;
-  --popover-foreground: #e6e6e6;
-  --primary: #0f1724; /* dark slate for primary surfaces (buttons) */
-  --primary-foreground: #ffffff;
-  --secondary: #0b1220;
-  --secondary-foreground: #dbeafe;
-  --muted: #0b0b0b;
-  --muted-foreground: #9ca3af;
-  --accent: #111827;
-  --accent-foreground: #ffffff;
-  --destructive: #ff4d6d;
-  --border: rgba(255,255,255,0.06);
-  --input: rgba(255,255,255,0.04);
-  --ring: rgba(255,255,255,0.06);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: #050505;
-  --sidebar-foreground: #e6e6e6;
-  --sidebar-primary: #0b1220;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #111827;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255,255,255,0.06);
-  --sidebar-ring: rgba(255,255,255,0.06);
-    --primary: 160 100% 51%;
+  --foreground: #F1F3F6;
+
+  --card: #0f0f0f;
+  --card-foreground: #F1F3F6;
+  --card-hover: #aeaeae;
+  --card-border: #21243A;
+
+  --popover: #171A2A;
+  --popover-foreground: #F1F3F6;
+
+  --primary: #05FFAB;
+  --primary-foreground: #090A12;
+
+  --secondary: #1C1F31;
+  --secondary-foreground: #D6DBE5;
+
+  --muted: #21243A;
+  --muted-foreground: #7E8796;
+
+  --accent: #2A2E49;
+  --accent-foreground: #F1F3F6;
+
+  --destructive: #E03A3A;
+  --destructive-foreground: #F8FAFC;
+
+  --positive: #35C76A;
+  --positive-foreground: #090A12;
+
+  --warning: #F5A623;
+  --warning-foreground: #090A12;
+
+  --border: #21243A;
+  --input: #1C1F31;
+  --ring: #05FFAB;
+
+  --radius: 0.5rem;
+
+  /* Token cards */
+  --token-age: #05FFAB;
+  --token-mc: #0EA5E9;
+  --token-volume: #D6DBE5;
+  --progress-bar: #05FFAB;
+  --progress-bg: #2F344F;
+
+  /* Sidebar */
+  --sidebar-background: #0E1020;
+  --sidebar-foreground: #D6DBE5;
+  --sidebar-primary: #05FFAB;
+  --sidebar-primary-foreground: #090A12;
+  --sidebar-accent: #1C1F31;
+  --sidebar-accent-foreground: #F1F3F6;
+  --sidebar-border: #21243A;
+  --sidebar-ring: #05FFAB;
+
 }
 
 .dark {
-  /* Keep dark variables consistent with black theme to force black UI */
   --background: #000000;
-  --foreground: #e6e6e6;
-  --card: #0b0b0b;
-  --card-foreground: #e6e6e6;
-  --popover: #0b0b0b;
-  --popover-foreground: #e6e6e6;
-  --primary: #0f1724;
-  --primary-foreground: #ffffff;
-  --secondary: #0b1220;
-  --secondary-foreground: #dbeafe;
-  --muted: #0b0b0b;
-  --muted-foreground: #9ca3af;
-  --accent: #111827;
-  --accent-foreground: #ffffff;
-  --destructive: #ff4d6d;
-  --border: rgba(255,255,255,0.06);
-  --input: rgba(255,255,255,0.04);
-  --ring: rgba(255,255,255,0.06);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #050505;
-  --sidebar-foreground: #e6e6e6;
-  --sidebar-primary: #0b1220;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #111827;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255,255,255,0.06);
-  --sidebar-ring: rgba(255,255,255,0.06);
+  --foreground: #F1F3F6;
+
+  --card: #000000;
+  --card-foreground: #F1F3F6;
+
+  --popover: #171A2A;
+  --popover-foreground: #F1F3F6;
+
+  --primary: #05FFAB;
+  --primary-foreground: #090A12;
+
+  --secondary: #1C1F31;
+  --secondary-foreground: #D6DBE5;
+
+  --muted: #21243A;
+  --muted-foreground: #7E8796;
+
+  --accent: #2A2E49;
+  --accent-foreground: #F1F3F6;
+
+  --destructive: #7F1D1D;
+  --destructive-foreground: #F8FAFC;
+
+  --border: #21243A;
+  --input: #1C1F31;
+  --ring: #05FFAB;
 }
+
 
 @layer base {
   * {
@@ -126,3 +143,17 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  .text-positive { color: var(--positive) !important; }
+  .text-negative { color: var(--destructive) !important; }
+  .text-warning { color: var(--warning) !important; }
+
+  .bg-positive { background-color: var(--positive) !important; }
+  .bg-negative { background-color: var(--destructive) !important; }
+  .bg-warning { background-color: var(--warning) !important; }
+
+  .text-token-age { color: var(--token-age) !important; }
+  .text-token-mc { color: var(--token-mc) !important; }
+}
+
